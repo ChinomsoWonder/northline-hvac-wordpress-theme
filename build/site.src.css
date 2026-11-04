@@ -1,0 +1,200 @@
+/* Self-hosted fonts (the static site loaded the same families from Google Fonts). */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/fraunces-latin-opsz-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/fraunces-latin-opsz-italic.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/inter-tight-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* ---- Original index.css (unchanged) ---- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-cream font-sans text-navy-900;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection {
+    background: #f26b1d;
+    color: #fff;
+  }
+}
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1240px] px-5 md:px-8;
+  }
+  .h-section {
+    @apply font-display text-[38px] leading-[1.03] tracking-[-0.022em] sm:text-[46px] lg:text-[56px];
+    font-weight: 380;
+    font-variation-settings: 'opsz' 144;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 disabled:cursor-not-allowed;
+    transition: background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 160ms cubic-bezier(0.23, 1, 0.32, 1), color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn-ember {
+    @apply bg-ember text-white hover:bg-ember-hover;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 24px -10px rgba(242, 107, 29, 0.7);
+  }
+  .btn-navy-outline {
+    @apply border border-navy-900/80 bg-white text-navy-900 hover:bg-navy-900 hover:text-white;
+  }
+  .btn-light-outline {
+    @apply border border-white/35 bg-white/5 text-white backdrop-blur hover:border-white hover:bg-white hover:text-navy-900;
+  }
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.1;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- WordPress additions ---- */
+
+/* `hidden` must win over display utilities (btn, contents, flex…). */
+[hidden] {
+  display: none !important;
+}
+
+/* Sticky header below the admin bar for logged-in users. */
+.admin-bar header.sticky {
+  top: 32px;
+}
+@media screen and (max-width: 782px) {
+  .admin-bar header.sticky {
+    top: 46px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .admin-bar header.sticky {
+    top: 0;
+  }
+}
+
+/* framer-motion entrance replacements: fade + rise, same easing and timing. */
+@keyframes nl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--nl-y, 12px));
+  }
+}
+.nl-rise {
+  animation: nl-rise 300ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.nl-rise-card {
+  --nl-y: 16px;
+  animation-delay: 80ms;
+}
+@keyframes nl-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+.nl-step-in {
+  animation: nl-step-in 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes nl-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.nl-pop {
+  animation: nl-pop 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.nl-measure *,
+.nl-measure *::before,
+.nl-measure *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Honeypot: off-screen, not display:none (some bots skip hidden fields). */
+.nl-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Turnstile container: no space unless a challenge is shown. */
+[data-turnstile]:empty {
+  display: none;
+}
+
+/* Free-form pages (block editor content). */
+.nl-prose {
+  @apply text-[16.5px] leading-relaxed text-navy-900/85;
+}
+.nl-prose > * + * {
+  margin-top: 1.1em;
+}
+.nl-prose h2 {
+  @apply mt-12 font-display text-[30px] leading-tight text-navy-900;
+  font-weight: 400;
+}
+.nl-prose h3 {
+  @apply mt-8 text-[19px] font-semibold text-navy-900;
+}
+.nl-prose a {
+  @apply font-semibold text-navy-900 underline decoration-ember decoration-2 underline-offset-4;
+}
+.nl-prose ul {
+  @apply list-disc pl-6;
+}
+.nl-prose ol {
+  @apply list-decimal pl-6;
+}
+.nl-prose li + li {
+  margin-top: 0.4em;
+}

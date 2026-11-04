@@ -1,0 +1,12 @@
+{
+  "name": "northline-build",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -c tailwind.config.cjs -i site.src.css -o ../northline/assets/css/site.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17",
+    "@fontsource-variable/fraunces": "^5",
+    "@fontsource-variable/inter-tight": "^5"
+  }
+}

@@ -1,0 +1,143 @@
+# Copyright (C) 2026 Chinomso Wonder
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Northline 1.0.0\n"
+"POT-Creation-Date: 2026-10-08 00:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: northline\n"
+
+#: 404.php:7
+msgid "This page went *cold.*"
+msgstr ""
+
+#: 404.php:10
+msgid "Back to the home page"
+msgstr ""
+
+#: footer.php:16
+msgid "Visit"
+msgstr ""
+
+#: footer.php:20 parts/home/offers.php:12
+msgid "Hours"
+msgstr ""
+
+#: footer.php:24
+msgid "Call"
+msgstr ""
+
+#: header.php:15
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:28
+#, php-format
+msgid "%s, back to top"
+msgstr ""
+
+#: header.php:28
+#, php-format
+msgid "%s, home"
+msgstr ""
+
+#: header.php:33 parts/home/reviews.php:16
+#, php-format
+msgid "%s out of 5 stars"
+msgstr ""
+
+#: header.php:34
+#, php-format
+msgid "%s Google reviews"
+msgstr ""
+
+#: index.php:31
+msgid "Nothing here yet."
+msgstr ""
+
+#: inc/assets.php:35 parts/quote/card.php:40
+#, php-format
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: inc/assets.php:37 parts/home/offers.php:54
+#, php-format
+msgid "%1$d days, %2$d hours, %3$d minutes remaining"
+msgstr ""
+
+#: inc/assets.php:40
+msgid "Choose a service to continue."
+msgstr ""
+
+#: inc/assets.php:41
+msgid "Let us know when you need us."
+msgstr ""
+
+#: inc/assets.php:42
+msgid "Enter a 5-digit ZIP code."
+msgstr ""
+
+#: inc/assets.php:43
+msgid "Enter your name."
+msgstr ""
+
+#: inc/assets.php:44
+msgid "Enter a 10-digit phone number."
+msgstr ""
+
+#: inc/assets.php:45
+#, php-format
+msgid "Something went wrong. Please call us at %s."
+msgstr ""
+
+#: inc/assets.php:46
+msgid "Please complete the verification and try again."
+msgstr ""
+
+#: inc/icons.php:69
+msgid "Rated 5 out of 5 stars"
+msgstr ""
+
+#: parts/home/offers.php:11
+msgid "Days"
+msgstr ""
+
+#: parts/home/offers.php:13
+msgid "Mins"
+msgstr ""
+
+#: parts/home/reviews.php:17
+#, php-format
+msgid "Based on %s Google reviews"
+msgstr ""
+
+#: parts/home/service-area.php:9
+msgid "Neighborhoods we serve"
+msgstr ""
+
+#: parts/home/trust-bar.php:5
+msgid "Credentials and ratings"
+msgstr ""
+
+#: parts/quote/card.php:92
+msgid "Go back a step"
+msgstr ""
+
+#: parts/quote/card.php:99
+#, php-format
+msgid "Please call us at %s to request a quote."
+msgstr ""
+
+#: parts/quote/card.php:107
+msgid "Service"
+msgstr ""
+
+#: parts/quote/card.php:108
+msgid "Timing"
+msgstr ""
+
+#: parts/quote/card.php:109
+msgid "ZIP code"
+msgstr ""

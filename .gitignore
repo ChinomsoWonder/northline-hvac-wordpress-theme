@@ -1,0 +1,19 @@
+# Whitelist: only the theme, its CSS build and reusable tooling are versioned.
+/*
+!/.gitignore
+!/README.md
+!/northline/
+!/build/
+/build/node_modules/
+!/shots/
+!/tools/
+/tools/*
+!/tools/deploy.sh
+!/tools/php.sh
+!/tools/upload.cjs
+!/tools/extract.tpl.php
+!/tools/package.py
+!/tools/make-pot.py
+!/tools/fullshot.cjs
+!/tools/screenshot.cjs
+*.out.json
