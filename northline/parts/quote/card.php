@@ -20,6 +20,14 @@ function nl_option_tile( string $group, string $value, string $label, string $de
 	return $html;
 }
 
+/** Step prompt. Receives focus when the step opens, so it also says which step it is. */
+function nl_step_prompt( int $n, string $text ): string {
+	return '<p id="quote-step-' . $n . '" tabindex="-1" class="mb-3 rounded-sm text-[14px] font-medium text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-4">'
+		/* translators: 1: current step, 2: total steps */
+		. '<span class="sr-only">' . esc_html( sprintf( __( 'Step %1$d of %2$d', 'northline' ), $n, 3 ) ) . ': </span>'
+		. '<span id="quote-step-' . $n . '-text">' . nl_text( $text ) . '</span></p>';
+}
+
 /** Text input with label and error slot. */
 function nl_text_field( string $id, string $name, string $label, string $placeholder, string $autocomplete, string $inputmode, string $type = 'text' ): string {
 	return '<div><label for="' . esc_attr( $id ) . '" class="block text-[13px] font-semibold text-navy-900">' . esc_html( $label ) . '</label>'
@@ -52,8 +60,8 @@ $names    = [ nl_field( 'form_s1_name' ), nl_field( 'form_s2_name' ), nl_field( 
 			<div class="nl-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
 			<div data-panel="1">
-				<p id="quote-step-1" class="mb-3 text-[14px] font-medium text-muted"><?php echo nl_text( nl_field( 'form_s1_prompt' ) ); ?></p>
-				<div role="radiogroup" aria-labelledby="quote-step-1" class="grid grid-cols-2 gap-2.5">
+				<?php echo nl_step_prompt( 1, (string) nl_field( 'form_s1_prompt' ) ); ?>
+				<div role="radiogroup" aria-labelledby="quote-step-1-text" class="grid grid-cols-2 gap-2.5">
 					<?php
 					foreach ( $services as $i => $s ) {
 						echo nl_option_tile( 'service', $s['value'], $s['label'], '', (string) $s['icon'], $i === $last ? 'row' : 'stack', $i === $last ? 'col-span-2' : '' );
@@ -64,9 +72,9 @@ $names    = [ nl_field( 'form_s1_name' ), nl_field( 'form_s2_name' ), nl_field( 
 			</div>
 
 			<div data-panel="2" hidden>
-				<p id="quote-step-2" class="mb-3 text-[14px] font-medium text-muted"><?php echo nl_text( nl_field( 'form_s2_prompt' ) ); ?></p>
+				<?php echo nl_step_prompt( 2, (string) nl_field( 'form_s2_prompt' ) ); ?>
 				<div class="space-y-5">
-					<div role="radiogroup" aria-labelledby="quote-step-2" class="grid grid-cols-3 gap-2">
+					<div role="radiogroup" aria-labelledby="quote-step-2-text" class="grid grid-cols-3 gap-2">
 						<?php
 						foreach ( $timings as $t ) {
 							echo nl_option_tile( 'timing', $t['value'], $t['label'], (string) $t['detail'], '', 'stack', 'min-h-[88px] !p-3.5' );
@@ -79,7 +87,7 @@ $names    = [ nl_field( 'form_s1_name' ), nl_field( 'form_s2_name' ), nl_field( 
 			</div>
 
 			<div data-panel="3" hidden>
-				<p id="quote-step-3" class="mb-3 text-[14px] font-medium text-muted"><?php echo nl_text( nl_field( 'form_s3_prompt' ) ); ?></p>
+				<?php echo nl_step_prompt( 3, (string) nl_field( 'form_s3_prompt' ) ); ?>
 				<div class="space-y-4">
 					<?php echo nl_text_field( 'quote-name', 'name', nl_field( 'form_name_label' ), nl_field( 'form_name_ph' ), 'name', 'text' ); ?>
 					<?php echo nl_text_field( 'quote-phone', 'phone', nl_field( 'form_phone_label' ), nl_field( 'form_phone_ph' ), 'tel', 'tel', 'tel' ); ?>
@@ -101,7 +109,7 @@ $names    = [ nl_field( 'form_s1_name' ), nl_field( 'form_s2_name' ), nl_field( 
 
 	<div data-success hidden role="status" aria-live="polite">
 		<span class="grid h-14 w-14 place-items-center rounded-full bg-ember-soft text-ember"><?php echo nl_icon( 'check', 'h-7 w-7', 2 ); ?></span>
-		<h2 class="mt-6 font-display text-[30px] leading-[1.05] tracking-[-0.015em]" style="font-weight:400" data-ok-heading></h2>
+		<h2 class="mt-6 rounded-sm font-display text-[30px] leading-[1.05] tracking-[-0.015em] focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-4" style="font-weight:400" tabindex="-1" data-ok-heading></h2>
 		<p class="mt-3 text-[15px] leading-relaxed text-muted" data-ok-text></p>
 		<dl class="mt-6 divide-y divide-line rounded-2xl border border-line text-[14px]">
 			<div class="flex justify-between px-4 py-3"><dt class="text-muted"><?php esc_html_e( 'Service', 'northline' ); ?></dt><dd class="font-semibold" data-ok="service"></dd></div>

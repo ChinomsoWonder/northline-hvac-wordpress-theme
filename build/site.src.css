@@ -51,12 +51,12 @@
     font-variation-settings: 'opsz' 144;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 aria-disabled:cursor-not-allowed;
     transition: background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
       border-color 160ms cubic-bezier(0.23, 1, 0.32, 1), color 160ms cubic-bezier(0.23, 1, 0.32, 1),
       transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
   }
-  .btn:active:not(:disabled) {
+  .btn:active:not([aria-disabled='true']) {
     transform: scale(0.98);
   }
   .btn-ember {

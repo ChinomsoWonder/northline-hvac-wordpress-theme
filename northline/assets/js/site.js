@@ -167,9 +167,16 @@
     if (step === 3) mountTurnstile();
   }
 
+  // Moves focus to the visible step's prompt, or to the heading once the form has been sent.
+  function focusQuote() {
+    var el = status === 'success' ? $('[data-ok-heading]', card) : $('#quote-step-' + step, card);
+    if (el) el.focus({ preventScroll: true });
+  }
+
   function goTo(n) {
     step = n;
     renderStep(true);
+    focusQuote();
   }
 
   // The submit button's first text node holds the label (no wrapper, to match the original DOM).
@@ -181,7 +188,8 @@
 
   function setBusy(busy) {
     var btn = $('[data-submit]', card);
-    btn.disabled = busy;
+    // Not `disabled`: that would drop keyboard focus. Double submits are blocked by `status`.
+    btn.setAttribute('aria-disabled', busy ? 'true' : 'false');
     if (busy) btn.setAttribute('data-label', labelNode().nodeValue);
     labelNode().nodeValue = busy ? '' : btn.getAttribute('data-label') || labelNode().nodeValue;
     $('[data-label-icon]', card).style.display = busy ? 'none' : '';
@@ -209,6 +217,7 @@
     var ok = $('[data-success]', card);
     ok.hidden = false;
     ok.classList.add('nl-pop');
+    focusQuote();
   }
 
   function submit() {
@@ -288,12 +297,13 @@
       if (status === 'idle') next();
     });
     $('[data-back]', card).addEventListener('click', function () {
+      if (status !== 'idle') return;
       clearErrors();
       if (step > 1) goTo(step - 1);
     });
 
     window.addEventListener(SELECT_EVENT, function (e) {
-      if (status === 'success') return;
+      if (status !== 'idle') return;
       values.service = e.detail;
       setTile('service', e.detail);
       clearErrors();
