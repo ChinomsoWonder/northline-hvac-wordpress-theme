@@ -25,7 +25,7 @@ $tel = esc_attr( nl_phone_href() );
 </section>
 <header class="sticky top-0 z-40 border-b border-line/80 bg-white/90 backdrop-blur-md">
 	<div class="container-x flex h-[68px] items-center justify-between gap-6">
-		<a href="<?php echo esc_url( is_front_page() ? '#top' : home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( sprintf( is_front_page() ? __( '%s, back to top', 'northline' ) : __( '%s, home', 'northline' ), nl_opt( 'biz_name' ) ) ); ?>" class="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember"><?php echo nl_logo(); ?></a>
+		<a href="<?php echo esc_url( is_front_page() ? '#top' : home_url( '/' ) ); ?>" class="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember"><?php echo nl_logo(); ?><span class="sr-only"><?php echo esc_html( is_front_page() ? __( ', back to top', 'northline' ) : __( ', home', 'northline' ) ); ?></span></a>
 		<div class="flex items-center gap-5">
 			<div class="hidden items-center gap-3 md:flex">
 				<?php echo nl_google( 'h-6 w-6' ); ?>

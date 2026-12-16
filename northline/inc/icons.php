@@ -53,14 +53,14 @@ function nl_logo( string $tone = 'dark' ): string {
 	$sub   = esc_html( (string) nl_opt( 'logo_sub' ) );
 	$img   = (int) nl_opt( $light ? 'logo_image_light' : 'logo_image' );
 	if ( $img ) {
-		return '<span class="flex items-center gap-2.5">' . wp_get_attachment_image( $img, 'medium', false, [ 'class' => 'h-9 w-auto', 'alt' => (string) nl_opt( 'biz_name' ) ] ) . '</span>';
+		return '<span class="flex items-center gap-2.5">' . wp_get_attachment_image( $img, 'medium', false, [ 'class' => 'h-9 w-auto', 'alt' => (string) nl_opt( 'biz_name' ) ?: get_bloginfo( 'name' ) ] ) . '</span>';
 	}
 	return '<span class="flex items-center gap-2.5"><svg viewBox="0 0 36 36" class="h-9 w-9 shrink-0" aria-hidden="true">'
 		. '<rect width="36" height="36" rx="10" fill="' . ( $light ? 'rgba(255,255,255,0.08)' : '#0B1B33' ) . '" stroke="' . ( $light ? 'rgba(255,255,255,0.18)' : 'none' ) . '"></rect>'
 		. '<path d="M10 22.5 18 11.5l8 11" fill="none" stroke="#F26B1D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>'
 		. '<path d="M13.5 26.5h9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path></svg>'
 		. '<span class="flex flex-col leading-none">'
-		. '<span class="font-display text-[22px] tracking-[-0.02em] ' . ( $light ? 'text-white' : 'text-navy-900' ) . '" style="font-weight:450">' . $word . '</span>'
+		. '<span class="font-display text-[22px] tracking-[-0.02em] ' . ( $light ? 'text-white' : 'text-navy-900' ) . '" style="font-weight:450">' . $word . '</span> '
 		. '<span class="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] ' . ( $light ? 'text-white/60' : 'text-muted' ) . '">' . $sub . '</span>'
 		. '</span></span>';
 }

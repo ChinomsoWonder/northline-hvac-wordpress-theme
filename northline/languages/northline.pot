@@ -42,13 +42,11 @@ msgid "Contact"
 msgstr ""
 
 #: header.php:28
-#, php-format
-msgid "%s, back to top"
+msgid ", back to top"
 msgstr ""
 
 #: header.php:28
-#, php-format
-msgid "%s, home"
+msgid ", home"
 msgstr ""
 
 #: header.php:33 parts/home/reviews.php:16
