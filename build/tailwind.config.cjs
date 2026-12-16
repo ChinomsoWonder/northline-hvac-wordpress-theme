@@ -16,6 +16,8 @@ module.exports = {
         ember: {
           DEFAULT: '#F26B1D',
           hover: '#DD5B10',
+          btn: '#C24E0A',
+          btnHover: '#A84308',
           soft: '#FDEEE3',
         },
         cream: {

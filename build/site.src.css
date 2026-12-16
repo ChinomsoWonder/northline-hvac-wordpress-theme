@@ -60,7 +60,7 @@
     transform: scale(0.98);
   }
   .btn-ember {
-    @apply bg-ember text-white hover:bg-ember-hover;
+    @apply bg-ember-btn text-white hover:bg-ember-btnHover;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 24px -10px rgba(242, 107, 29, 0.7);
   }
   .btn-navy-outline {
