@@ -13,7 +13,7 @@ $card_transition = 'transition:border-color 200ms cubic-bezier(0.23,1,0.32,1), b
 				<?php echo nl_img( nl_field( 'feat_image' ), 'absolute inset-0 h-full w-full object-cover group-hover:scale-[1.03]', '', [ 'size' => 'nl-card', 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 600px, 100vw', 'style' => 'transition:transform 300ms cubic-bezier(0.23,1,0.32,1)' ] ); ?>
 				<div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,27,51,0)_15%,rgba(11,27,51,0.94)_88%)]" aria-hidden="true"></div>
 				<div class="relative">
-					<span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[12px] font-medium backdrop-blur"><span class="h-1.5 w-1.5 rounded-full bg-ember"></span><?php echo nl_text( nl_field( 'feat_badge' ) ); ?></span>
+					<span class="inline-flex items-center gap-2 rounded-full bg-navy-900/80 px-3 py-1 text-[12px] font-medium backdrop-blur"><span class="h-1.5 w-1.5 rounded-full bg-ember"></span><?php echo nl_text( nl_field( 'feat_badge' ) ); ?></span>
 					<h3 class="mt-4 font-display text-[36px] leading-none tracking-[-0.02em] sm:text-[42px]" style="font-weight:380"><?php echo nl_text( nl_field( 'feat_title' ) ); ?></h3>
 					<p class="mt-3 max-w-[440px] text-[15.5px] leading-relaxed text-white/75"><?php echo nl_text( nl_field( 'feat_text' ) ); ?></p>
 					<span class="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-ember"><?php echo nl_text( nl_field( 'feat_cta' ) ); ?><?php echo nl_icon( 'arrow', 'h-4 w-4 transition-transform duration-150 ease-out group-hover:translate-x-1', 2 ); ?></span>
