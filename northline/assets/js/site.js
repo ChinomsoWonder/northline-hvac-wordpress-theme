@@ -339,7 +339,8 @@
   function openQuote(service) {
     var el = document.getElementById('quote');
     if (!el) return;
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     if (service) {
       source = service;
       window.dispatchEvent(new CustomEvent(SELECT_EVENT, { detail: service }));
