@@ -51,7 +51,7 @@ $side_title = str_replace( "\n", '<br>', esc_html( trim( str_replace( "\r", '', 
 					<div class="flex flex-col justify-between gap-8 p-7 sm:p-10 md:px-8">
 						<div>
 							<p class="flex items-center gap-2 text-[14px] font-medium text-white/80"><?php echo nl_icon( 'clock', 'h-4 w-4 text-ember' ); ?><?php echo nl_text( $ends ); ?></p>
-							<div class="mt-4 grid grid-cols-3 gap-2" data-countdown="<?php echo esc_attr( $end->format( 'c' ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( '%1$d days, %2$d hours, %3$d minutes remaining', 'northline' ), $cd['days'][1], $cd['hours'][1], $cd['mins'][1] ) ); ?>">
+							<div role="group" class="mt-4 grid grid-cols-3 gap-2" data-countdown="<?php echo esc_attr( $end->format( 'c' ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( '%1$d days, %2$d hours, %3$d minutes remaining', 'northline' ), $cd['days'][1], $cd['hours'][1], $cd['mins'][1] ) ); ?>">
 								<?php foreach ( $cd as $unit => [ $label, $value ] ) : ?>
 								<div class="rounded-xl border border-white/10 bg-white/[0.04] py-3 text-center">
 									<span class="block font-display text-[30px] leading-none tabular-nums" style="font-weight:400" data-unit="<?php echo esc_attr( $unit ); ?>"><?php echo esc_html( str_pad( (string) $value, 2, '0', STR_PAD_LEFT ) ); ?></span>
