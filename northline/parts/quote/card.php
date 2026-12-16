@@ -4,11 +4,11 @@
  */
 
 if ( ! function_exists( 'nl_option_tile' ) ) :
-/** Option tile (radio-style button). */
-function nl_option_tile( string $group, string $value, string $label, string $detail = '', string $icon = '', string $layout = 'stack', string $class = '' ): string {
+/** Option tile (radio-style button). One tile per group is a Tab stop; arrow keys move between them (site.js). */
+function nl_option_tile( string $group, string $value, string $label, string $detail = '', string $icon = '', string $layout = 'stack', string $class = '', bool $tab_stop = false ): string {
 	$layout_cls = 'stack' === $layout ? 'min-h-[96px] flex-col justify-between gap-3' : 'items-center gap-3';
 	$cls        = trim( "relative flex rounded-2xl border p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 $layout_cls border-line bg-white hover:border-navy-900/35 hover:bg-cream/60 $class" );
-	$html       = '<button type="button" role="radio" aria-checked="false" data-tile="' . esc_attr( $group ) . '" data-value="' . esc_attr( $value ) . '" class="' . esc_attr( $cls ) . '" style="transition:background-color 150ms cubic-bezier(0.23,1,0.32,1), border-color 150ms cubic-bezier(0.23,1,0.32,1)">';
+	$html       = '<button type="button" role="radio" aria-checked="false" tabindex="' . ( $tab_stop ? '0' : '-1' ) . '" data-tile="' . esc_attr( $group ) . '" data-value="' . esc_attr( $value ) . '" class="' . esc_attr( $cls ) . '" style="transition:background-color 150ms cubic-bezier(0.23,1,0.32,1), border-color 150ms cubic-bezier(0.23,1,0.32,1)">';
 	if ( $icon ) {
 		$html .= nl_icon( $icon, 'h-7 w-7 shrink-0 text-navy-900' );
 	}
@@ -64,7 +64,7 @@ $names    = [ nl_field( 'form_s1_name' ), nl_field( 'form_s2_name' ), nl_field( 
 				<div role="radiogroup" aria-labelledby="quote-step-1-text" aria-required="true" data-group="service" class="grid grid-cols-2 gap-2.5">
 					<?php
 					foreach ( $services as $i => $s ) {
-						echo nl_option_tile( 'service', $s['value'], $s['label'], '', (string) $s['icon'], $i === $last ? 'row' : 'stack', $i === $last ? 'col-span-2' : '' );
+						echo nl_option_tile( 'service', $s['value'], $s['label'], '', (string) $s['icon'], $i === $last ? 'row' : 'stack', $i === $last ? 'col-span-2' : '', 0 === $i );
 					}
 					?>
 				</div>
@@ -76,8 +76,8 @@ $names    = [ nl_field( 'form_s1_name' ), nl_field( 'form_s2_name' ), nl_field( 
 				<div class="space-y-5">
 					<div role="radiogroup" aria-labelledby="quote-step-2-text" aria-required="true" data-group="timing" class="grid grid-cols-3 gap-2">
 						<?php
-						foreach ( $timings as $t ) {
-							echo nl_option_tile( 'timing', $t['value'], $t['label'], (string) $t['detail'], '', 'stack', 'min-h-[88px] !p-3.5' );
+						foreach ( $timings as $i => $t ) {
+							echo nl_option_tile( 'timing', $t['value'], $t['label'], (string) $t['detail'], '', 'stack', 'min-h-[88px] !p-3.5', 0 === $i );
 						}
 						?>
 					</div>

@@ -99,8 +99,11 @@
   }
 
   function setTile(group, value) {
-    $$('[data-tile="' + group + '"]', card).forEach(function (btn) {
-      var on = btn.getAttribute('data-value') === value;
+    var tiles = $$('[data-tile="' + group + '"]', card);
+    var match = tiles.filter(function (btn) { return btn.getAttribute('data-value') === value; })[0];
+    tiles.forEach(function (btn) {
+      var on = btn === match;
+      btn.tabIndex = btn === (match || tiles[0]) ? 0 : -1;
       btn.setAttribute('aria-checked', on ? 'true' : 'false');
       swap(btn, on ? TILE_OFF : TILE_ON, on ? TILE_ON : TILE_OFF);
       var icon = btn.querySelector('svg');
@@ -286,6 +289,16 @@
         values[group] = btn.getAttribute('data-value');
         setTile(group, values[group]);
         fieldError(group, '');
+      });
+      btn.addEventListener('keydown', function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        var dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!dir) return;
+        e.preventDefault();
+        var tiles = $$('[data-tile="' + btn.getAttribute('data-tile') + '"]', card);
+        var to = tiles[(tiles.indexOf(btn) + dir + tiles.length) % tiles.length];
+        to.focus();
+        to.click();
       });
     });
 
