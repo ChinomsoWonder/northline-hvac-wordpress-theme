@@ -16,7 +16,7 @@ function nl_option_tile( string $group, string $value, string $label, string $de
 	if ( $detail ) {
 		$html .= '<span class="mt-1 block text-[12.5px] leading-tight text-muted">' . esc_html( $detail ) . '</span>';
 	}
-	$html .= '</span><span class="absolute right-3 top-3 grid h-5 w-5 place-items-center rounded-full border border-line-strong bg-white text-transparent" aria-hidden="true">' . nl_icon( 'check', 'h-3 w-3', 2.4 ) . '</span></button>';
+	$html .= '</span><span class="absolute right-3 top-3 grid h-5 w-5 place-items-center rounded-full border border-line-control bg-white text-transparent" aria-hidden="true">' . nl_icon( 'check', 'h-3 w-3', 2.4 ) . '</span></button>';
 	return $html;
 }
 
@@ -32,7 +32,7 @@ function nl_step_prompt( int $n, string $text ): string {
 function nl_text_field( string $id, string $name, string $label, string $placeholder, string $autocomplete, string $inputmode, string $type = 'text' ): string {
 	return '<div><label for="' . esc_attr( $id ) . '" class="block text-[13px] font-semibold text-navy-900">' . esc_html( $label ) . '</label>'
 		. '<input id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" type="' . esc_attr( $type ) . '" value="" placeholder="' . esc_attr( $placeholder ) . '" inputmode="' . esc_attr( $inputmode ) . '" autocomplete="' . esc_attr( $autocomplete ) . '" required aria-invalid="false"'
-		. ' class="mt-1.5 h-12 w-full rounded-xl border bg-white px-4 text-[15px] text-navy-900 placeholder:text-muted/70 focus:outline-none focus:ring-4 border-line-strong focus:border-navy-900 focus:ring-navy-900/10" style="transition:border-color 150ms ease-out, box-shadow 150ms ease-out">'
+		. ' class="mt-1.5 h-12 w-full rounded-xl border bg-white px-4 text-[15px] text-navy-900 placeholder:text-muted/70 focus:outline-none focus:ring-4 border-line-control focus:border-navy-900 focus:ring-navy-900/10" style="transition:border-color 150ms ease-out, box-shadow 150ms ease-out">'
 		. '<p id="' . esc_attr( $id ) . '-error" class="mt-1.5 text-[12.5px] font-medium text-red-600" hidden></p></div>';
 }
 endif;

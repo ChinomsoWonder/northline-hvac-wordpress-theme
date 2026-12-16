@@ -27,6 +27,7 @@ module.exports = {
         line: {
           DEFAULT: '#E5E3DE',
           strong: '#D3D6DC',
+          control: '#858E9C',
         },
         muted: '#586377',
       },

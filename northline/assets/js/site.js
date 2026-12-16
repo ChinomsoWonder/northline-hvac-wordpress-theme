@@ -79,9 +79,9 @@
 
   var TILE_OFF = 'border-line bg-white hover:border-navy-900/35 hover:bg-cream/60';
   var TILE_ON = 'border-navy-900 bg-cream shadow-[inset_0_0_0_1px_#0B1B33]';
-  var DOT_OFF = 'border-line-strong bg-white text-transparent';
+  var DOT_OFF = 'border-line-control bg-white text-transparent';
   var DOT_ON = 'border-navy-900 bg-navy-900 text-white';
-  var INPUT_OK = 'border-line-strong focus:border-navy-900 focus:ring-navy-900/10';
+  var INPUT_OK = 'border-line-control focus:border-navy-900 focus:ring-navy-900/10';
   var INPUT_ERR = 'border-red-500 focus:border-red-500 focus:ring-red-500/10';
 
   var step = 1;
