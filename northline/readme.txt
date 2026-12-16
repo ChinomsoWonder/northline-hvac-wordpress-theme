@@ -3,7 +3,7 @@ Contributors: Chinomso Wonder
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Version: 1.0.1
+Version: 1.1.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,12 @@ The front end shows the demo content, but you need ACF Pro to edit it. Repeaters
 They are saved under Leads and emailed to the addresses in Theme settings > Leads (the site admin email when empty).
 
 == Changelog ==
+
+= 1.1.0 =
+* Accessibility: fixes for WCAG 2.2 AA across the page and quote form (contrast, keyboard focus, error messages, small screens, reduced motion).
+* New fonts: Source Serif 4 and Hanken Grotesk replace Fraunces and Inter Tight.
+* Darker orange buttons, so white button text is easier to read.
+* Demo offer dates and label updated.
 
 = 1.0.1 =
 * Documentation and credits wording updated.

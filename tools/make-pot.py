@@ -33,7 +33,7 @@ out = [
     '# This file is distributed under the GPL v2 or later.',
     'msgid ""',
     'msgstr ""',
-    f'"Project-Id-Version: Northline 1.0.0{nl}"',
+    f'"Project-Id-Version: Northline 1.1.0{nl}"',
     f'"POT-Creation-Date: {datetime.date.today()} 00:00+0000{nl}"',
     f'"MIME-Version: 1.0{nl}"',
     f'"Content-Type: text/plain; charset=UTF-8{nl}"',

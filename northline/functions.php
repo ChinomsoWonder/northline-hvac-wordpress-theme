@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-defined( 'NL_VERSION' ) || define( 'NL_VERSION', '1.0.0' );
+defined( 'NL_VERSION' ) || define( 'NL_VERSION', '1.1.0' );
 defined( 'NL_DIR' ) || define( 'NL_DIR', get_template_directory() );
 defined( 'NL_URI' ) || define( 'NL_URI', get_template_directory_uri() );
 
