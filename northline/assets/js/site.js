@@ -344,6 +344,7 @@
       source = service;
       window.dispatchEvent(new CustomEvent(SELECT_EVENT, { detail: service }));
     }
+    if (status !== 'submitting') focusQuote();
   }
 
   $$('[data-quote]').forEach(function (btn) {
