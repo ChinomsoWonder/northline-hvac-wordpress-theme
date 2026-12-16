@@ -124,7 +124,7 @@ function nl_defaults(): array {
 		'offers_heading'    => "Winter's coming. *Save* before it does.",
 		'offers_intro'      => "Book by February 28 to lock in this season's pricing. Limited to the first 400 Columbus homes.",
 		'offers_end'        => '2027-02-28 23:59:59',
-		'offer_label'       => 'Fall tune-up special',
+		'offer_label'       => 'Winter tune-up special',
 		'offer_price'       => '$89',
 		'offer_reg'         => 'reg. $159',
 		'offer_title'       => 'Furnace Tune-Up',
