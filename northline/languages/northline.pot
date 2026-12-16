@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Northline 1.0.0\n"
-"POT-Creation-Date: 2026-10-08 00:00+0000\n"
+"POT-Creation-Date: 2026-12-16 00:00+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -29,8 +29,16 @@ msgstr ""
 msgid "Call"
 msgstr ""
 
+#: footer.php:35
+msgid "Quick contact"
+msgstr ""
+
 #: header.php:15
 msgid "Skip to content"
+msgstr ""
+
+#: header.php:17
+msgid "Contact"
 msgstr ""
 
 #: header.php:28
@@ -57,7 +65,7 @@ msgstr ""
 msgid "Nothing here yet."
 msgstr ""
 
-#: inc/assets.php:35 parts/quote/card.php:40
+#: inc/assets.php:35 parts/quote/card.php:27 parts/quote/card.php:48
 #, php-format
 msgid "Step %1$d of %2$d"
 msgstr ""
@@ -121,23 +129,23 @@ msgstr ""
 msgid "Credentials and ratings"
 msgstr ""
 
-#: parts/quote/card.php:92
+#: parts/quote/card.php:100
 msgid "Go back a step"
 msgstr ""
 
-#: parts/quote/card.php:99
+#: parts/quote/card.php:107
 #, php-format
 msgid "Please call us at %s to request a quote."
 msgstr ""
 
-#: parts/quote/card.php:107
+#: parts/quote/card.php:115
 msgid "Service"
 msgstr ""
 
-#: parts/quote/card.php:108
+#: parts/quote/card.php:116
 msgid "Timing"
 msgstr ""
 
-#: parts/quote/card.php:109
+#: parts/quote/card.php:117
 msgid "ZIP code"
 msgstr ""

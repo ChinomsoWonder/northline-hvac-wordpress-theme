@@ -32,14 +32,14 @@ $tel = esc_attr( nl_phone_href() );
 		</div>
 	</div>
 </footer>
-<div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 gap-3 border-t border-line bg-white/95 px-4 pt-3 backdrop-blur-md md:hidden" style="padding-bottom:max(env(safe-area-inset-bottom), 12px)">
+<nav aria-label="<?php esc_attr_e( 'Quick contact', 'northline' ); ?>" class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 gap-3 border-t border-line bg-white/95 px-4 pt-3 backdrop-blur-md md:hidden" style="padding-bottom:max(env(safe-area-inset-bottom), 12px)">
 	<a href="<?php echo $tel; ?>" class="btn btn-ember h-12 text-[15px]"><?php echo nl_icon( 'phone', 'h-4 w-4', 1.75 ); ?><?php echo nl_text( nl_opt( 'mobile_call' ) ); ?></a>
 	<?php if ( is_front_page() ) : ?>
 	<button type="button" data-quote="" class="btn btn-navy-outline h-12 text-[15px]"><?php echo nl_text( nl_opt( 'mobile_quote' ) ); ?></button>
 	<?php else : ?>
 	<a href="<?php echo esc_url( home_url( '/#quote' ) ); ?>" class="btn btn-navy-outline h-12 text-[15px]"><?php echo nl_text( nl_opt( 'mobile_quote' ) ); ?></a>
 	<?php endif; ?>
-</div>
+</nav>
 </div>
 <?php wp_footer(); ?>
 </body>
