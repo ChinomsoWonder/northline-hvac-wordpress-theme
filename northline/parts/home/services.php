@@ -37,7 +37,7 @@ $card_transition = 'transition:border-color 200ms cubic-bezier(0.23,1,0.32,1), b
 					<p class="mt-1.5 max-w-[560px] text-[14.5px] leading-relaxed text-muted"><?php echo nl_text( nl_field( 'plan_text' ) ); ?></p>
 				</div>
 			</div>
-			<div class="flex items-center gap-6 md:shrink-0">
+			<div class="flex flex-wrap items-center gap-x-4 gap-y-4 sm:gap-x-6 md:shrink-0">
 				<p class="leading-none"><span class="font-display text-[32px] tracking-[-0.02em]" style="font-weight:400"><?php echo esc_html( nl_field( 'plan_price' ) ); ?></span><span class="text-[14px] text-muted"><?php echo esc_html( nl_field( 'plan_period' ) ); ?></span></p>
 				<button type="button" data-quote="<?php echo esc_attr( nl_field( 'plan_preset' ) ); ?>" class="btn btn-navy-outline h-12 px-6 text-[15px]"><?php echo nl_text( nl_field( 'plan_cta' ) ); ?></button>
 			</div>

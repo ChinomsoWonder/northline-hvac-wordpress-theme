@@ -4,11 +4,11 @@ $rating = (string) nl_opt( 'rating' );
 <section class="bg-cream py-20 lg:py-28" aria-labelledby="reviews-title">
 	<div class="container-x">
 		<div class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-			<div>
+			<div class="min-w-0">
 				<h2 id="reviews-title" class="h-section max-w-[640px]"><?php echo nl_rich( nl_field( 'reviews_heading' ) ); ?></h2>
 				<p class="mt-5 max-w-[520px] text-[16.5px] leading-relaxed text-muted"><?php echo nl_text( nl_field( 'reviews_intro' ) ); ?></p>
 			</div>
-			<div class="flex items-center gap-6 rounded-[20px] border border-line bg-white px-7 py-6 shadow-soft">
+			<div class="flex min-w-0 flex-wrap items-center gap-4 rounded-[20px] border border-line bg-white px-5 py-6 shadow-soft sm:flex-nowrap sm:gap-6 sm:px-7">
 				<?php echo nl_google( 'h-10 w-10 shrink-0' ); ?>
 				<span class="h-14 w-px bg-line" aria-hidden="true"></span>
 				<span class="font-display text-[64px] leading-[0.8] tracking-[-0.04em]" style="font-weight:360"><?php echo esc_html( $rating ); ?></span>
