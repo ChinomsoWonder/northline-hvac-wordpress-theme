@@ -122,8 +122,8 @@ function nl_defaults(): array {
 		// Offers.
 		'offers_show'       => true,
 		'offers_heading'    => "Winter's coming. *Save* before it does.",
-		'offers_intro'      => "Book by November 30 to lock in this season's pricing. Limited to the first 400 Columbus homes.",
-		'offers_end'        => '2026-11-30 23:59:59',
+		'offers_intro'      => "Book by February 28 to lock in this season's pricing. Limited to the first 400 Columbus homes.",
+		'offers_end'        => '2027-02-28 23:59:59',
 		'offer_label'       => 'Fall tune-up special',
 		'offer_price'       => '$89',
 		'offer_reg'         => 'reg. $159',
