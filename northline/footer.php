@@ -22,13 +22,13 @@ $tel = esc_attr( nl_phone_href() );
 			</div>
 			<div>
 				<p class="font-semibold text-white"><?php esc_html_e( 'Call', 'northline' ); ?></p>
-				<a href="<?php echo $tel; ?>" class="mt-3 block text-white hover:text-ember" style="transition:color 150ms ease-out"><?php echo nl_phone(); ?></a>
+				<a href="<?php echo $tel; ?>" class="mt-3 block w-fit rounded-sm text-white hover:text-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950" style="transition:color 150ms ease-out"><?php echo nl_phone(); ?></a>
 				<p class="mt-1"><?php echo esc_html( nl_opt( 'license' ) ); ?></p>
 			</div>
 		</div>
 		<div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-[13px] sm:flex-row sm:items-center sm:justify-between">
 			<p><?php echo nl_text( nl_opt( 'copyright' ) ); ?></p>
-			<a href="<?php echo esc_url( nl_privacy_url() ); ?>" class="underline-offset-4 hover:text-white hover:underline"><?php echo esc_html( nl_opt( 'privacy_label' ) ); ?></a>
+			<a href="<?php echo esc_url( nl_privacy_url() ); ?>" class="rounded-sm underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950"><?php echo esc_html( nl_opt( 'privacy_label' ) ); ?></a>
 		</div>
 	</div>
 </footer>

@@ -12,14 +12,14 @@ $tel = esc_attr( nl_phone_href() );
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-[15px] focus:font-semibold focus:text-navy-900 focus:shadow-card"><?php esc_html_e( 'Skip to content', 'northline' ); ?></a>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-[15px] focus:font-semibold focus:text-navy-900 focus:shadow-card focus:outline-none focus:ring-2 focus:ring-ember focus:ring-offset-4 focus:ring-offset-navy-900"><?php esc_html_e( 'Skip to content', 'northline' ); ?></a>
 <div id="top" class="min-h-screen w-full bg-cream text-navy-900">
 <div class="bg-navy-950 text-[13px] text-white/75">
 	<div class="container-x flex h-10 items-center justify-between gap-4">
 		<p class="hidden items-center gap-2 sm:flex"><?php echo nl_icon( 'flame', 'h-4 w-4 text-ember' ); ?><?php echo nl_text( nl_opt( 'util_left' ) ); ?></p>
 		<div class="flex w-full items-center justify-between gap-6 sm:w-auto sm:justify-end">
 			<span class="flex items-center gap-2"><span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span><?php echo nl_text( nl_opt( 'util_status' ) ); ?></span>
-			<a href="<?php echo $tel; ?>" class="flex items-center gap-1.5 font-semibold text-white hover:text-ember" style="transition:color 150ms ease-out"><?php echo nl_icon( 'phone', 'h-3.5 w-3.5' ); ?><?php echo nl_phone(); ?></a>
+			<a href="<?php echo $tel; ?>" class="flex items-center gap-1.5 rounded-sm font-semibold text-white hover:text-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950" style="transition:color 150ms ease-out"><?php echo nl_icon( 'phone', 'h-3.5 w-3.5' ); ?><?php echo nl_phone(); ?></a>
 		</div>
 	</div>
 </div>

@@ -11,7 +11,7 @@ $areas = nl_rows( 'area_items' );
 				<li><button type="button" data-area-chip="<?php echo esc_attr( $a['name'] ); ?>" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-[14px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember border-line bg-cream text-navy-900" style="transition:background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out"><?php echo nl_icon( 'pin', 'h-3.5 w-3.5 text-muted' ); ?><?php echo esc_html( $a['name'] ); ?></button></li>
 				<?php endforeach; ?>
 			</ul>
-			<p class="mt-7 text-[14px] text-muted"><?php echo nl_text( nl_field( 'area_footnote' ) ); ?> <a href="<?php echo esc_attr( nl_phone_href() ); ?>" class="font-semibold text-navy-900 underline decoration-ember decoration-2 underline-offset-4"><?php echo nl_text( nl_field( 'area_call' ) ); ?></a></p>
+			<p class="mt-7 text-[14px] text-muted"><?php echo nl_text( nl_field( 'area_footnote' ) ); ?> <a href="<?php echo esc_attr( nl_phone_href() ); ?>" class="rounded-sm font-semibold text-navy-900 underline decoration-ember decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-4"><?php echo nl_text( nl_field( 'area_call' ) ); ?></a></p>
 		</div>
 
 		<div class="relative overflow-hidden rounded-[24px] border border-line bg-cream-deep shadow-card">
