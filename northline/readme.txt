@@ -61,8 +61,8 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 
 == Resources ==
 
-* Fraunces, Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces). License: SIL Open Font License 1.1.
-* Inter Tight, Copyright 2022 The Inter Project Authors (github.com/rsms/inter-tight). License: SIL Open Font License 1.1.
+* Source Serif 4, Copyright 2014-2023 Adobe (github.com/adobe-fonts/source-serif). License: SIL Open Font License 1.1.
+* Hanken Grotesk, Copyright 2021 The Hanken Grotesk Project Authors (github.com/marcologous/hanken-grotesk). License: SIL Open Font License 1.1.
 * Tailwind CSS 3.4.17, Copyright Tailwind Labs, Inc. License: MIT (compiled into assets/css/site.css).
 * Icons and illustrations (SVG): created for this theme, GPL v2 or later.
 * Demo photographs (demo/*.jpg): AI-generated for this theme. Fictional people and places, for preview only.

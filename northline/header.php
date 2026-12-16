@@ -24,7 +24,7 @@ $tel = esc_attr( nl_phone_href() );
 	</div>
 </section>
 <header class="sticky top-0 z-40 border-b border-line/80 bg-white/90 backdrop-blur-md">
-	<div class="container-x flex h-[68px] items-center justify-between gap-6">
+	<div class="container-x flex h-[68px] items-center justify-between gap-6 max-[360px]:gap-2">
 		<a href="<?php echo esc_url( is_front_page() ? '#top' : home_url( '/' ) ); ?>" class="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember"><?php echo nl_logo(); ?><span class="sr-only"><?php echo esc_html( is_front_page() ? __( ', back to top', 'northline' ) : __( ', home', 'northline' ) ); ?></span></a>
 		<div class="flex items-center gap-5">
 			<div class="hidden items-center gap-3 md:flex">
@@ -35,7 +35,7 @@ $tel = esc_attr( nl_phone_href() );
 				</div>
 			</div>
 			<span class="hidden h-8 w-px bg-line md:block" aria-hidden="true"></span>
-			<a href="<?php echo $tel; ?>" class="btn btn-ember h-11 px-5 text-[15px]"><?php echo nl_icon( 'phone', 'h-4 w-4', 1.75 ); ?><?php echo nl_text( nl_opt( 'header_cta' ) ); ?></a>
+			<a href="<?php echo $tel; ?>" class="btn btn-ember h-11 px-5 text-[15px] max-[360px]:px-3"><?php echo nl_icon( 'phone', 'h-4 w-4', 1.75 ); ?><?php echo nl_text( nl_opt( 'header_cta' ) ); ?></a>
 		</div>
 	</div>
 </header>

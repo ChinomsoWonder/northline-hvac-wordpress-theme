@@ -27,7 +27,7 @@ $areas = nl_rows( 'area_items' );
 				<path d="M300 0v450" stroke="#fff" stroke-width="4"></path>
 				<ellipse cx="300" cy="226" rx="214" ry="164" fill="none" stroke="#fff" stroke-width="9"></ellipse>
 				<ellipse cx="300" cy="226" rx="214" ry="164" fill="none" stroke="#0B1B33" stroke-opacity="0.2" stroke-width="1.5"></ellipse>
-				<g font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#586377">
+				<g font-family="Hanken Grotesk, sans-serif" font-size="10.5" font-weight="600" fill="#586377">
 					<rect x="497" y="296" width="36" height="17" rx="4" fill="#fff" stroke="#D3D6DC"></rect><text x="515" y="308" text-anchor="middle">I-270</text>
 					<rect x="22" y="236" width="30" height="17" rx="4" fill="#fff" stroke="#D3D6DC"></rect><text x="37" y="248" text-anchor="middle">I-70</text>
 					<rect x="152" y="396" width="30" height="17" rx="4" fill="#fff" stroke="#D3D6DC"></rect><text x="167" y="408" text-anchor="middle">I-71</text>
@@ -35,7 +35,7 @@ $areas = nl_rows( 'area_items' );
 				<g>
 					<circle cx="292" cy="228" r="18" fill="#0B1B33" fill-opacity="0.08"></circle>
 					<circle cx="292" cy="228" r="7" fill="#0B1B33"></circle>
-					<text x="306" y="248" font-family="Inter Tight, sans-serif" font-size="12" font-weight="700" fill="#0B1B33" stroke="#F2EDE4" stroke-width="4" style="paint-order:stroke"><?php echo esc_html( nl_field( 'map_center' ) ); ?></text>
+					<text x="306" y="248" font-family="Hanken Grotesk, sans-serif" font-size="12" font-weight="700" fill="#0B1B33" stroke="#F2EDE4" stroke-width="4" style="paint-order:stroke"><?php echo esc_html( nl_field( 'map_center' ) ); ?></text>
 				</g>
 				<?php
 				foreach ( $areas as $a ) :
@@ -45,7 +45,7 @@ $areas = nl_rows( 'area_items' );
 				<g data-area-pin="<?php echo esc_attr( $a['name'] ); ?>" class="cursor-default">
 					<circle cx="<?php echo $x; ?>" cy="<?php echo $y; ?>" r="18" fill="#F26B1D" fill-opacity="0.16" data-halo style="display:none"></circle>
 					<circle cx="<?php echo $x; ?>" cy="<?php echo $y; ?>" r="5.5" fill="#fff" stroke="#0B1B33" stroke-width="1.6" style="transition:r 160ms ease-out, fill 160ms ease-out" data-dot></circle>
-					<text x="<?php echo $x + 12; ?>" y="<?php echo $y + 4; ?>" font-family="Inter Tight, sans-serif" font-size="12" font-weight="500" fill="#38445A" stroke="#F2EDE4" stroke-width="4" style="paint-order:stroke" data-label><?php echo esc_html( $a['name'] ); ?></text>
+					<text x="<?php echo $x + 12; ?>" y="<?php echo $y + 4; ?>" font-family="Hanken Grotesk, sans-serif" font-size="12" font-weight="500" fill="#38445A" stroke="#F2EDE4" stroke-width="4" style="paint-order:stroke" data-label><?php echo esc_html( $a['name'] ); ?></text>
 				</g>
 				<?php endforeach; ?>
 			</svg>

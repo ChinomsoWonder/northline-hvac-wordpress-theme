@@ -103,8 +103,8 @@ function nl_seal( string $class = 'h-44 w-44' ): string {
 		. '<defs><path id="seal-ring" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"></path></defs>'
 		. '<circle cx="100" cy="100" r="97" fill="rgba(11,27,51,0.55)" stroke="rgba(255,255,255,0.28)" stroke-width="1"></circle>'
 		. '<circle cx="100" cy="100" r="62" fill="none" stroke="#F26B1D" stroke-width="1.2"></circle>'
-		. '<text fill="rgba(255,255,255,0.82)" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" letter-spacing="2.6"><textPath href="#seal-ring" textLength="486" lengthAdjust="spacing">' . $ring . '</textPath></text>'
-		. '<text x="100" y="104" text-anchor="middle" fill="#fff" font-family="Fraunces, serif" font-size="38" font-weight="380" letter-spacing="-1">' . $big . '</text>'
-		. '<text x="100" y="126" text-anchor="middle" fill="#F26B1D" font-family="Fraunces, serif" font-style="italic" font-size="15">' . $small . '</text>'
+		. '<text fill="rgba(255,255,255,0.82)" font-family="Hanken Grotesk, sans-serif" font-size="10.5" font-weight="600" letter-spacing="2.6"><textPath href="#seal-ring" textLength="486" lengthAdjust="spacing">' . $ring . '</textPath></text>'
+		. '<text x="100" y="104" text-anchor="middle" fill="#fff" font-family="\'Source Serif 4\', serif" font-size="38" font-weight="380" letter-spacing="-1">' . $big . '</text>'
+		. '<text x="100" y="126" text-anchor="middle" fill="#F26B1D" font-family="\'Source Serif 4\', serif" font-style="italic" font-size="15">' . $small . '</text>'
 		. '</svg>';
 }

@@ -56,7 +56,7 @@ add_action( 'wp_enqueue_scripts', function () {
 }, 20 );
 
 add_action( 'wp_head', function () {
-	foreach ( [ 'fraunces-latin-opsz-normal', 'inter-tight-latin-wght-normal' ] as $f ) {
+	foreach ( [ 'source-serif-4-latin-opsz-normal', 'hanken-grotesk-latin-wght-normal' ] as $f ) {
 		echo '<link rel="preload" href="' . esc_url( NL_URI . "/assets/fonts/$f.woff2" ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	}
 }, 1 );

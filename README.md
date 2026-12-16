@@ -56,7 +56,7 @@ Built with **Claude Code** as a pair-programming agent: porting the React compon
 
 ## License
 
-GPL v2 or later. Fonts (Fraunces, Inter Tight) under SIL OFL 1.1. Demo photographs are AI-generated, fictional, for preview only.
+GPL v2 or later. Fonts (Source Serif 4, Hanken Grotesk) under SIL OFL 1.1. Demo photographs are AI-generated, fictional, for preview only.
 
 ---
 Built by [Chinomso Wonder](https://chinomsowonder.com).
