@@ -416,15 +416,19 @@
   if (area) {
     var chips = $$('[data-area-chip]', area);
     var pins = $$('[data-area-pin]', area);
+    var pressed = null;
+    // Hover and focus only highlight; aria-pressed follows the clicked chip.
     var setActive = function (name) {
       chips.forEach(function (chip) {
-        var on = chip.getAttribute('data-area-chip') === name;
-        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+        var chipName = chip.getAttribute('data-area-chip');
+        var on = chipName === name || chipName === pressed;
+        chip.setAttribute('aria-pressed', chipName === pressed ? 'true' : 'false');
         swap(chip, on ? 'border-line bg-cream text-navy-900' : 'border-navy-900 bg-navy-900 text-white', on ? 'border-navy-900 bg-navy-900 text-white' : 'border-line bg-cream text-navy-900');
         swap(chip.querySelector('svg'), on ? 'text-muted' : 'text-ember', on ? 'text-ember' : 'text-muted');
       });
       pins.forEach(function (pin) {
-        var on = pin.getAttribute('data-area-pin') === name;
+        var pinName = pin.getAttribute('data-area-pin');
+        var on = pinName === name || pinName === pressed;
         var dot = pin.querySelector('[data-dot]');
         var label = pin.querySelector('[data-label]');
         pin.querySelector('[data-halo]').style.display = on ? '' : 'none';
@@ -443,6 +447,10 @@
       chip.addEventListener('mouseleave', function () { setActive(null); });
       chip.addEventListener('focus', function () { setActive(name); });
       chip.addEventListener('blur', function () { setActive(null); });
+      chip.addEventListener('click', function () {
+        pressed = pressed === name ? null : name;
+        setActive(pressed);
+      });
     });
     pins.forEach(function (pin) {
       var name = pin.getAttribute('data-area-pin');
