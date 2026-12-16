@@ -31,7 +31,7 @@ function nl_step_prompt( int $n, string $text ): string {
 /** Text input with label and error slot. */
 function nl_text_field( string $id, string $name, string $label, string $placeholder, string $autocomplete, string $inputmode, string $type = 'text' ): string {
 	return '<div><label for="' . esc_attr( $id ) . '" class="block text-[13px] font-semibold text-navy-900">' . esc_html( $label ) . '</label>'
-		. '<input id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" type="' . esc_attr( $type ) . '" value="" placeholder="' . esc_attr( $placeholder ) . '" inputmode="' . esc_attr( $inputmode ) . '" autocomplete="' . esc_attr( $autocomplete ) . '" aria-invalid="false"'
+		. '<input id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" type="' . esc_attr( $type ) . '" value="" placeholder="' . esc_attr( $placeholder ) . '" inputmode="' . esc_attr( $inputmode ) . '" autocomplete="' . esc_attr( $autocomplete ) . '" required aria-invalid="false"'
 		. ' class="mt-1.5 h-12 w-full rounded-xl border bg-white px-4 text-[15px] text-navy-900 placeholder:text-muted/70 focus:outline-none focus:ring-4 border-line-strong focus:border-navy-900 focus:ring-navy-900/10" style="transition:border-color 150ms ease-out, box-shadow 150ms ease-out">'
 		. '<p id="' . esc_attr( $id ) . '-error" class="mt-1.5 text-[12.5px] font-medium text-red-600" hidden></p></div>';
 }
@@ -61,20 +61,20 @@ $names    = [ nl_field( 'form_s1_name' ), nl_field( 'form_s2_name' ), nl_field( 
 
 			<div data-panel="1">
 				<?php echo nl_step_prompt( 1, (string) nl_field( 'form_s1_prompt' ) ); ?>
-				<div role="radiogroup" aria-labelledby="quote-step-1-text" class="grid grid-cols-2 gap-2.5">
+				<div role="radiogroup" aria-labelledby="quote-step-1-text" aria-required="true" data-group="service" class="grid grid-cols-2 gap-2.5">
 					<?php
 					foreach ( $services as $i => $s ) {
 						echo nl_option_tile( 'service', $s['value'], $s['label'], '', (string) $s['icon'], $i === $last ? 'row' : 'stack', $i === $last ? 'col-span-2' : '' );
 					}
 					?>
 				</div>
-				<p class="mt-3 text-[12.5px] font-medium text-red-600" role="alert" data-error="service" hidden></p>
+				<p class="mt-3 text-[12.5px] font-medium text-red-600" role="alert" id="quote-service-error" data-error="service" hidden></p>
 			</div>
 
 			<div data-panel="2" hidden>
 				<?php echo nl_step_prompt( 2, (string) nl_field( 'form_s2_prompt' ) ); ?>
 				<div class="space-y-5">
-					<div role="radiogroup" aria-labelledby="quote-step-2-text" class="grid grid-cols-3 gap-2">
+					<div role="radiogroup" aria-labelledby="quote-step-2-text" aria-required="true" data-group="timing" class="grid grid-cols-3 gap-2">
 						<?php
 						foreach ( $timings as $t ) {
 							echo nl_option_tile( 'timing', $t['value'], $t['label'], (string) $t['detail'], '', 'stack', 'min-h-[88px] !p-3.5' );
@@ -83,7 +83,7 @@ $names    = [ nl_field( 'form_s1_name' ), nl_field( 'form_s2_name' ), nl_field( 
 					</div>
 					<?php echo nl_text_field( 'quote-zip', 'zip', nl_field( 'form_zip_label' ), nl_field( 'form_zip_ph' ), 'postal-code', 'numeric' ); ?>
 				</div>
-				<p class="mt-3 text-[12.5px] font-medium text-red-600" role="alert" data-error="timing" hidden></p>
+				<p class="mt-3 text-[12.5px] font-medium text-red-600" role="alert" id="quote-timing-error" data-error="timing" hidden></p>
 			</div>
 
 			<div data-panel="3" hidden>

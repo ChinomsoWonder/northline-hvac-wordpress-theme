@@ -114,6 +114,14 @@
       var p = $('[data-error="' + name + '"]', card);
       p.textContent = msg || '';
       p.hidden = !msg;
+      var group = $('[data-group="' + name + '"]', card);
+      if (msg) {
+        group.setAttribute('aria-invalid', 'true');
+        group.setAttribute('aria-describedby', p.id);
+      } else {
+        group.removeAttribute('aria-invalid');
+        group.removeAttribute('aria-describedby');
+      }
       return;
     }
     var input = $('[name="' + name + '"]', form);
@@ -256,8 +264,12 @@
   function next() {
     var e = validate();
     clearErrors();
-    if (Object.keys(e).length) {
-      Object.keys(e).forEach(function (k) { fieldError(k, e[k]); });
+    var invalid = Object.keys(e);
+    if (invalid.length) {
+      invalid.forEach(function (k) { fieldError(k, e[k]); });
+      // validate() adds keys in visual order, so the first one is the first field on screen.
+      var first = $('[data-tile="' + invalid[0] + '"]', card) || form.elements[invalid[0]];
+      first.focus();
       return;
     }
     if (step < 3) { goTo(step + 1); return; }
